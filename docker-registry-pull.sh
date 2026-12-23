@@ -40,7 +40,7 @@ REGISTRY_TYPE="dockerhub" # 默认假设是 docker hub
 
 # 1. 判断镜像仓库类型
 # 如果第一个 '/' 前面包含 '.' 或者 ':'，说明带有自定义域名（比如 ghcr.io, quay.io, registry.k8s.io）
-if [[ "$ORIGINAL_IMAGE" == *"/"* && "${ORIGINAL_IMAGE%%/*}" == *.* || "${ORIGINAL_IMAGE%%/*}" == *:* ]]; then
+if [[ "$ORIGINAL_IMAGE" == *"/"* && ( "${ORIGINAL_IMAGE%%/*}" == *.* || "${ORIGINAL_IMAGE%%/*}" == *:* ) ]]; then
     REGISTRY_TYPE="other"
     REGISTRY_DOMAIN=$(echo "$ORIGINAL_IMAGE" | cut -d'/' -f1)
     IMAGE_PATH=$(echo "$ORIGINAL_IMAGE" | cut -d'/' -f2-)
